@@ -3,15 +3,39 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ArgusAI</title>
+    <title>ArgusAI – Live Monitor</title>
   </head>
   <body>
+    <header>
+      <div class="logo">ArgusAI</div>
+      <div class="status-bar">
+        <span id="service-backend" class="badge">Backend …</span>
+        <span id="service-ai" class="badge">AI Engine …</span>
+      </div>
+    </header>
+
     <main>
-      <h1>ArgusAI</h1>
-      <p>This starter stack does not process video or generate monitoring alerts.</p>
-      <button id="refresh" type="button">Refresh service status</button>
-      <ul id="services" aria-live="polite"></ul>
+      <section class="feed-panel">
+        <div class="feed-header">
+          <span class="cam-label">📷 Camera 1 — Live</span>
+          <span id="person-count" class="pill">– persons</span>
+        </div>
+        <div class="feed-wrap">
+          <img id="live-feed" alt="Live camera feed" />
+          <div id="feed-error" class="feed-overlay hidden">
+            Stream unavailable — retrying…
+          </div>
+        </div>
+      </section>
+
+      <section class="analysis-panel">
+        <h2>Analysis</h2>
+        <div id="analysis-content">
+          <p class="muted">Waiting for data…</p>
+        </div>
+      </section>
     </main>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
