@@ -2,23 +2,43 @@
 ArgusAI Backend
   GET /health    liveness check
   GET /analysis  proxy to ai-engine (used by health checks / external tools)
+  /auth/*        sign-up, login, current user, password change
+  /users/*       user management (admin)
+  /rooms/*, /cameras/*, /students/*, /exams/*, /events/*
+  /docs          interactive API docs
 """
 
 import os
+from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-app = FastAPI(title="ArgusAI Backend")
+from src.api.routes import auth, cameras, events, exams, rooms, students, users
+from src.core.config import get_settings
+from src.db.init_db import init_db
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    init_db()
+    yield
+
+
+app = FastAPI(title="ArgusAI Backend", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["GET"],
-    allow_headers=["*"],
+    allow_origins=get_settings().cors_origins,
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["Authorization", "Content-Type", "X-Internal-Key"],
 )
+
+for r in (auth, users, rooms, cameras, students, exams, events):
+    app.include_router(r.router)
 
 AI_ENGINE_URL = os.environ.get("AI_ENGINE_URL", "http://ai-engine:8001")
 

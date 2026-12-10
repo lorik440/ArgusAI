@@ -53,3 +53,24 @@ docker compose down
 ```
 
 Use `localhost` in browser URLs. The `0.0.0.0` address in the service startup configuration means “listen on all network interfaces”; it is not the address to enter in a browser.
+
+## Backend authentication (login / sign-up)
+
+1. Copy `.env.example` to `.env` and fill in `DATABASE_URL` (Supabase → **Connect** → *Session pooler* URI), `JWT_SECRET`, and `FIRST_ADMIN_EMAIL` / `FIRST_ADMIN_PASSWORD`. Without `DATABASE_URL` the backend uses a local SQLite file.
+2. Start the backend; tables are created automatically on startup (with Row Level Security enabled on Supabase so the public REST API can't read them).
+3. Open <http://localhost:8000/docs> to try the endpoints.
+
+| Endpoint | Who | Purpose |
+| --- | --- | --- |
+| `POST /auth/signup` | anyone (if `SIGNUP_ENABLED`) | Create a supervisor account; returns a token |
+| `POST /auth/login` | anyone | `{email, password}` → JWT access token |
+| `GET/PATCH /auth/me` | logged in | View / edit own profile |
+| `POST /auth/change-password` | logged in | Change own password |
+| `GET/POST /users`, `GET/PATCH/DELETE /users/{id}` | admin | Manage accounts (delete = deactivate) |
+| `/rooms`, `/cameras`, `/students` (+ `/students/bulk`) | read: logged in, write: admin | Exam halls, cameras (stream passwords hidden from non-admins), students |
+| `/exams`, `PUT /exams/{id}/supervisors` | admin manages; supervisors see only exams assigned to them | Exam sessions |
+| `POST /exams/{id}/start`, `/finish`, `GET /exams/{id}/report` | admin or assigned supervisor | Run an exam and see its event summary |
+| `POST /events` | AI engine (`X-Internal-Key` header) | Record a suspicious-behaviour alert |
+| `GET /events`, `POST /events/{id}/review` | admin or assigned supervisor | List alerts and mark them confirmed / dismissed |
+
+Send the token as `Authorization: Bearer <token>`. Run the tests with `cd backend; python -m pytest tests`.

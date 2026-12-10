@@ -27,6 +27,9 @@ services:
     container_name: argus-backend
     ports:
       - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
     environment:
       - AI_ENGINE_URL=http://ai-engine:8001
     restart: unless-stopped
