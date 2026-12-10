@@ -30,4 +30,4 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 # Copy application source code
 COPY . .
 
-CMD ["python", "-m", "src.main"]
+CMD ["uvicorn", "src.api:app", "--host", "0.0.0.0", "--port", "8001"]
