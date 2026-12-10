@@ -2,15 +2,15 @@
 
 [![License](https://img.shields.io/github/license/lorik440/ArgusAI?label=license)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/lorik440/ArgusAI)](https://github.com/lorik440/ArgusAI/commits/main)
-![Project status: scaffold](https://img.shields.io/badge/status-scaffold-orange)
+![Project status: prototype](https://img.shields.io/badge/status-prototype-orange)
 
-ArgusAI is an early-stage project exploring how computer vision could help exam supervisors review classroom activity. The proposed system would analyze camera footage, identify events that may need attention, and present an explanation and supporting evidence for a human supervisor to review.
+ArgusAI is an early-stage prototype exploring how computer vision could help exam supervisors review classroom activity. It currently provides a live camera view with basic pose and object detection for a human supervisor.
 
-**This repository is currently a starter scaffold, not a working monitoring system.** Only basic service health reporting is implemented; video detection, event processing, and the exam-monitoring dashboard are not. Alerts should be treated as review prompts, not as proof of misconduct or automated decisions about students.
+**This is a prototype, not a production monitoring system.** Professor login, viewing sessions, event processing, and alerts are not implemented. Detection results must not be treated as proof of misconduct or as automated decisions about students.
 
 ## Intended workflow
 
-The project architecture describes this high-level flow:
+The prototype currently supports live camera streaming and basic pose/object detection. The broader intended workflow is:
 
 1. Receive and sample camera frames.
 2. Detect people and relevant objects, then track them over time.
@@ -18,20 +18,20 @@ The project architecture describes this high-level flow:
 4. Send events and evidence to a backend.
 5. Present them in a supervisor dashboard for human review.
 
-This is the intended design, not functionality available in the current repository. See [docs/architecture.md](docs/architecture.md) for the architecture proposal.
+The broader workflow is not fully implemented. See [docs/architecture.md](docs/architecture.md) for the architecture proposal.
 
 ## Current repository
 
 | Path | Present contents / purpose |
 | --- | --- |
-| `ai_engine/` | Minimal health endpoint; inference is not implemented |
-| `backend/` | Minimal FastAPI health endpoint |
-| `frontend/` | Minimal Vite page showing backend and AI-engine status |
+| `ai_engine/` | FastAPI camera stream, pose/object detection, and analysis endpoints |
+| `backend/` | FastAPI health endpoint and analysis proxy; no login/session flow yet |
+| `frontend/` | Vite live camera dashboard with service status and analysis |
 | `docs/architecture.md` | Proposed components, layout, and data flow |
 | `docker-compose.yml` | Local Compose setup for the three starter services |
 | `.env.example` | Empty placeholder for future environment configuration |
 
-The application entry points currently provide only basic health/status checks. The AI engine explicitly reports that inference is unavailable; video analysis and monitoring features are not implemented. The architecture document describes a broader planned structure than the files that exist today.
+The backend does not yet authenticate professors or manage viewing sessions. See [backend/README.md](backend/README.md) for the minimal backend scope and suggested next steps. Keep the prototype on a trusted network; it is not ready for public deployment.
 
 ## How to run
 link to [HOW_TO_RUN.md](HOW_TO_RUN.md) for instructions on running the services with Docker Compose and local development.
