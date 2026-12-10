@@ -1,35 +1,48 @@
 name: argus
+
 services:
-
-  frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-
-    container_name: argus-frontend
-
-    ports:
-      - "5173:5173"
-
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-
-  backend:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-
-    container_name: argus-backend
-
-    ports:
-      - "8000:8000"
 
   ai-engine:
     build:
       context: ./ai_engine
       dockerfile: Dockerfile
-
-    container_name: argus-ai_engine
+    container_name: argus-ai-engine
     ports:
       - "8001:8001"
+    environment:
+      - CAMERA_SOURCE=${CAMERA_SOURCE:-0}
+      - OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s   # give YOLO time to load on first start
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: argus-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - AI_ENGINE_URL=http://ai-engine:8001
+    restart: unless-stopped
+    depends_on:
+      ai-engine:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: argus-frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src   # hot-reload source only, not node_modules
+    restart: unless-stopped
+    depends_on:
+      - backend
