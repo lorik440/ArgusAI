@@ -11,19 +11,41 @@
       <div class="status-bar">
         <span id="service-backend" class="badge">Backend …</span>
         <span id="service-ai" class="badge">AI Engine …</span>
+        <button id="logout-button" class="hidden" type="button">Sign out</button>
       </div>
     </header>
 
     <main>
+      <section id="login-panel" class="login-panel">
+        <h1>Sign in</h1>
+        <form id="login-form">
+          <label for="login-email">E-mail</label>
+          <input id="login-email" name="email" type="email" autocomplete="username" required />
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Sign in</button>
+          <span id="login-message" class="camera-message error" role="status"></span>
+        </form>
+      </section>
+
+      <div id="dashboard" class="dashboard hidden">
       <section class="feed-panel">
         <div class="feed-header">
-          <span class="cam-label">📷 Camera 1 — Live</span>
+          <span id="camera-state" class="cam-label">📷 Camera disconnected</span>
           <span id="person-count" class="pill">– persons</span>
         </div>
+        <form id="camera-form" class="camera-controls">
+          <label for="camera-source">Camera stream address</label>
+          <input id="camera-source" name="source" type="text" autocomplete="off"
+            placeholder="rtsp://user:password@192.168.1.50:554/stream1" required />
+          <button id="connect-camera" type="submit">Connect camera</button>
+          <span class="camera-help">Enter an RTSP/HTTP stream URL or webcam index (0). The camera must provide a local stream.</span>
+          <span id="camera-message" class="camera-message" role="status">Use your camera’s local stream URL.</span>
+        </form>
         <div class="feed-wrap">
           <img id="live-feed" alt="Live camera feed" />
-          <div id="feed-error" class="feed-overlay hidden">
-            Stream unavailable — retrying…
+          <div id="feed-error" class="feed-overlay">
+            Waiting for camera video…
           </div>
         </div>
       </section>
@@ -34,6 +56,7 @@
           <p class="muted">Waiting for data…</p>
         </div>
       </section>
+      </div>
     </main>
 
     <script type="module" src="/src/main.js"></script>

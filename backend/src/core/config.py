@@ -29,7 +29,7 @@ class Settings(BaseSettings):
     JWT_SECRET: str = ""
     JWT_ALGORITHM: str = "HS256"
     JWT_EXPIRE_MINUTES: int = 480
-    SIGNUP_ENABLED: bool = True
+    SIGNUP_ENABLED: bool = False  # create accounts through an admin by default
     # Only allow sign-ups with this university e-mail domain, e.g. "uni-pr.edu" (empty = any)
     ALLOWED_EMAIL_DOMAIN: str = ""
 
@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     FIRST_ADMIN_PASSWORD: str = ""
     FIRST_ADMIN_NAME: str = "Administrator"
 
-    # Shared secret the AI engine sends as the X-Internal-Key header when posting events
+    # Shared secret for backend-to-AI camera setup and service requests
     INTERNAL_API_KEY: str = ""
 
     CORS_ORIGINS: str = "http://localhost:5173"

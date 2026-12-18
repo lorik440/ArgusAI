@@ -8,6 +8,7 @@ os.environ.update(
     JWT_SECRET="test-secret-that-is-long-enough-for-hs256",
     FIRST_ADMIN_EMAIL="admin@uni.edu",
     FIRST_ADMIN_PASSWORD="adminpass123",
+    SIGNUP_ENABLED="true",
     ALLOWED_EMAIL_DOMAIN="uni.edu",
     INTERNAL_API_KEY="test-internal-key",
 )

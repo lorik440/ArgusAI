@@ -14,14 +14,6 @@ export default defineConfig({
       "/backend-api": {
         target: BACKEND_URL,
         rewrite: (path) => path.replace(/^\/backend-api/, ""),
-        // Required for MJPEG streaming – disable response buffering
-        configure: (proxy) => {
-          proxy.on("proxyReq", (_proxyReq, req) => {
-            if (req.url?.includes("/stream")) {
-              req.socket.setTimeout(0);
-            }
-          });
-        },
       },
       "/ai-api": {
         target: AI_ENGINE_URL,

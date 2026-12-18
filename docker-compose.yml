@@ -10,8 +10,8 @@ services:
     ports:
       - "8001:8001"
     environment:
-      - CAMERA_SOURCE=${CAMERA_SOURCE:-0}
-      - OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp
+      - INTERNAL_API_KEY=${INTERNAL_API_KEY:-}
+      - OPENCV_FFMPEG_CAPTURE_OPTIONS=rtsp_transport;tcp|fflags;nobuffer|flags;low_delay|max_delay;0
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]

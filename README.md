@@ -2,11 +2,11 @@
 
 [![License](https://img.shields.io/github/license/lorik440/ArgusAI?label=license)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/lorik440/ArgusAI)](https://github.com/lorik440/ArgusAI/commits/main)
-![Project status: scaffold](https://img.shields.io/badge/status-scaffold-orange)
+![Project status: prototype](https://img.shields.io/badge/status-prototype-blue)
 
 ArgusAI is an early-stage project exploring how computer vision could help exam supervisors review classroom activity. The proposed system would analyze camera footage, identify events that may need attention, and present an explanation and supporting evidence for a human supervisor to review.
 
-**This repository is currently a starter scaffold, not a working monitoring system.** Only basic service health reporting is implemented; video detection, event processing, and the exam-monitoring dashboard are not. Alerts should be treated as review prompts, not as proof of misconduct or automated decisions about students.
+**This repository contains a local camera-analysis prototype, not a production monitoring system.** The dashboard can connect to a webcam or a network camera stream, show annotated video, and display person pose and common-object detections from YOLO. These detections are demonstrations and are not proof of misconduct or automated decisions about students.
 
 ## Intended workflow
 
@@ -24,14 +24,14 @@ This is the intended design, not functionality available in the current reposito
 
 | Path | Present contents / purpose |
 | --- | --- |
-| `ai_engine/` | Minimal health endpoint; inference is not implemented |
-| `backend/` | Minimal FastAPI health endpoint |
-| `frontend/` | Minimal Vite page showing backend and AI-engine status |
+| `ai_engine/` | Camera capture, YOLO pose/object inference, annotated MJPEG video, and live analysis API |
+| `backend/` | FastAPI service for accounts and application data |
+| `frontend/` | Vite dashboard with camera source entry, live feed, detections, and service status |
 | `docs/architecture.md` | Proposed components, layout, and data flow |
 | `docker-compose.yml` | Local Compose setup for the three starter services |
 | `.env.example` | Empty placeholder for future environment configuration |
 
-The application entry points currently provide only basic health/status checks. The AI engine explicitly reports that inference is unavailable; video analysis and monitoring features are not implemented. The architecture document describes a broader planned structure than the files that exist today.
+The camera prototype accepts webcam indices or RTSP/HTTP stream URLs. Many Wi-Fi cameras expose video only through a vendor cloud app; those cameras need a local streaming option or a compatible bridge before this prototype can read them. See [HOW_TO_RUN.MD](HOW_TO_RUN.MD) for setup notes.
 
 ## How to run
 link to [HOW_TO_RUN.md](HOW_TO_RUN.md) for instructions on running the services with Docker Compose and local development.
